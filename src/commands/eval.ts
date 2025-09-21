@@ -5,11 +5,12 @@ import { codeBlock, isThenable } from '@sapphire/utilities';
 import { inspect } from 'util';
 
 @ApplyOptions<Command.Options>({
-	description: 'Evals any JavaScript code',
+	description: 'Evals ANY JavaScript code',
 	preconditions: ['OwnerOnly']
 })
 export class EvalCommand extends Command {
 	public async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
+		await interaction.deferReply();
 		let code = interaction.options.getString('code', true);
 		const async = interaction.options.getBoolean('async') ?? false;
 		const depth = interaction.options.getNumber('depth') ?? 0;
@@ -45,18 +46,18 @@ export class EvalCommand extends Command {
 		// return { result, success, type };
 
 		const output = success ? codeBlock('js', result) : `**ERROR**: ${codeBlock('bash', result)}`;
-		if (silent) return interaction.reply(`||result hidden||`);
+		if (silent) return interaction.editReply(`||result hidden||`);
 
 		const typeFooter = `**Type**: ${codeBlock('typescript', type)}`;
 
 		if (output.length > 2000) {
-			return interaction.reply({
+			return interaction.editReply({
 				content: `Output was too long... sent the result as a file.\n\n${typeFooter}`,
 				files: [{ attachment: Buffer.from(output), name: 'output.js' }]
 			});
 		}
 
-		return interaction.reply(`${output}\n${typeFooter}`);
+		return interaction.editReply(`${output}\n${typeFooter}`);
 	}
 
 	public override registerApplicationCommands(registry: ApplicationCommandRegistry) {

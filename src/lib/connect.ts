@@ -1,4 +1,4 @@
-import { randomBytes } from 'crypto';
+import { randomBytes } from 'node:crypto';
 import { container } from '@sapphire/framework';
 import { TimerManager } from '@sapphire/timer-manager';
 

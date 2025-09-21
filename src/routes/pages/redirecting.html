@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+	<head>
+		<title>Redirecting...</title>
+		<style>
+			body {
+				background: #1a1a1a;
+				color: #ffffff;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				height: 100vh;
+				margin: 0;
+				font-family: sans-serif;
+			}
+			main {
+				text-align: center;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+			.heading {
+				font-size: 2rem;
+			}
+			.avatar {
+				border: 1px solid #ffffff99;
+				border-radius: 50%;
+				height: 10rem;
+				width: 10rem;
+				object-fit: cover;
+				margin: 0.5rem 0;
+			}
+			a {
+				color: #148eff;
+			}
+		</style>
+	</head>
+	<body>
+		<main class="error">
+			<img src="/favicon.ico" alt="avatar of the discord bot" class="avatar" />
+			<h1 class="heading">Redirecting...</h1>
+			<p>{{information}}</p>
+			<p>Please wait a second.</p>
+			<p>
+				If you are not redirected, please contact
+				<a href="mailto:dev@jeschek.eu">dev@jeschek.eu</a>
+				with this error code: <code>{{errorCode}}</code>
+			</p>
+		</main>
+	</body>
+</html>
